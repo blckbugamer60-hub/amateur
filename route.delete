@@ -1,0 +1,13 @@
+@app.route("/delete", methods=["DELETE", "GET"])
+def eliminar_usuario():
+    cuerpo = request.get_json(silent=True) or {}
+    nombre = (cuerpo.get("nombre") or request.args.get("nombre") or "").strip()
+
+    if not nombre:
+        return jsonify({"error": "indica el 'nombre' a eliminar"}), 400
+
+    lista = leer_datos()
+    nueva_lista = [item for item in lista if item.get("nombre") != nombre]
+
+    if len(nueva_lista) == len(lista):
+        return jsonify({"error": "no encontrado", "nombre": nombre}), 404
